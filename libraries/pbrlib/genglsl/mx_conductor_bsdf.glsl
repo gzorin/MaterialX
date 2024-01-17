@@ -54,7 +54,7 @@ void mx_conductor_bsdf_indirect(vec3 V, environment env, float weight, vec3 ior_
     float avgAlpha = mx_average_alpha(safeAlpha);
     vec3 comp = mx_ggx_energy_compensation(NdotV, avgAlpha, F);
 
-    vec3 Li = mx_environment_radiance(N, V, X, safeAlpha, distribution, fd);
+    vec3 Li = mx_environment_radiance(env, N, V, X, safeAlpha, distribution, fd);
 
     bsdf.response = Li * comp * weight;
 }

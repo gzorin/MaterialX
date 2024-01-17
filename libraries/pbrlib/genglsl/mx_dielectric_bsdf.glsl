@@ -87,6 +87,6 @@ void mx_dielectric_bsdf_indirect(vec3 V, environment env, float weight, vec3 tin
     vec3 dirAlbedo = mx_ggx_dir_albedo(NdotV, avgAlpha, F0, 1.0) * comp;
     bsdf.throughput = 1.0 - dirAlbedo * weight;
 
-    vec3 Li = mx_environment_radiance(N, V, X, safeAlpha, distribution, fd);
+    vec3 Li = mx_environment_radiance(env, N, V, X, safeAlpha, distribution, fd);
     bsdf.response = Li * safeTint * comp * weight;
 }

@@ -32,7 +32,7 @@ void mx_burley_diffuse_bsdf_indirect(vec3 V, environment env, float weight, vec3
 
     float NdotV = clamp(dot(normal, V), M_FLOAT_EPS, 1.0);
 
-    vec3 Li = mx_environment_irradiance(normal) *
+    vec3 Li = mx_environment_irradiance(env, normal) *
               mx_burley_diffuse_dir_albedo(NdotV, roughness);
     bsdf.response = Li * color * weight;
 }

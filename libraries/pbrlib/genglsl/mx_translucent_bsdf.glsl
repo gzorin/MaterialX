@@ -24,6 +24,6 @@ void mx_translucent_bsdf_indirect(vec3 V, environment env, float weight, vec3 co
     }
 
     // Invert normal since we're transmitting light from the other side
-    vec3 Li = mx_environment_irradiance(-normal);
+    vec3 Li = mx_environment_irradiance(env, -normal);
     bsdf.response = Li * color * weight;
 }

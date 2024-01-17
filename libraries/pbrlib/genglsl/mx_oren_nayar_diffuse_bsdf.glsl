@@ -37,6 +37,6 @@ void mx_oren_nayar_diffuse_bsdf_indirect(vec3 V, environment env, float weight, 
     vec3 diffuse = energy_compensation ?
                    mx_oren_nayar_compensated_diffuse_dir_albedo(NdotV, roughness, color) :
                    mx_oren_nayar_diffuse_dir_albedo(NdotV, roughness) * color;
-    vec3 Li = mx_environment_irradiance(normal);
+    vec3 Li = mx_environment_irradiance(env, normal);
     bsdf.response = Li * diffuse * weight;
 }
