@@ -159,6 +159,7 @@ const string DIR_L                            = "L";
 const string DIR_V                            = "V";
 const string WORLD_POSITION                   = "P";
 const string OCCLUSION                        = "occlusion";
+const string ENV                              = "env";
 const string ATTR_TRANSPARENT                 = "transparent";
 const string USER_DATA_CLOSURE_CONTEXT        = "udcc";
 const string USER_DATA_LIGHT_SHADERS          = "udls";

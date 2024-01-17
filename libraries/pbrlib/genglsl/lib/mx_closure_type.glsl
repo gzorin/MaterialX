@@ -14,4 +14,5 @@ struct ClosureData {
     vec3 N;
     vec3 P;
     float occlusion;
+    environment env;
 };
