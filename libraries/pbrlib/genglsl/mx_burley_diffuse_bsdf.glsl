@@ -26,7 +26,7 @@ void mx_burley_diffuse_bsdf(ClosureData closureData, float weight, vec3 color, f
     }
     else if (closureData.closureType == CLOSURE_TYPE_INDIRECT)
     {
-        vec3 Li = mx_environment_irradiance(N) *
+        vec3 Li = mx_environment_irradiance(closureData.env, N) *
                   mx_burley_diffuse_dir_albedo(NdotV, roughness);
         bsdf.response = Li * color * weight;
     }

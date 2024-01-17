@@ -45,7 +45,7 @@ void mx_conductor_bsdf(ClosureData closureData, float weight, vec3 ior_n, vec3 i
     {
         vec3 F = mx_compute_fresnel(NdotV, fd);
         vec3 comp = mx_ggx_energy_compensation(NdotV, avgAlpha, F);
-        vec3 Li = mx_environment_radiance(N, V, X, safeAlpha, distribution, fd);
+        vec3 Li = mx_environment_radiance(closureData.env, N, V, X, safeAlpha, distribution, fd);
         bsdf.response = Li * comp * weight;
     }
 }

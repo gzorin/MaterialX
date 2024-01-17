@@ -74,7 +74,7 @@ void mx_generalized_schlick_bsdf(ClosureData closureData, float weight, vec3 col
         float avgDirAlbedo = dot(dirAlbedo, vec3(1.0 / 3.0));
         bsdf.throughput = vec3(1.0 - avgDirAlbedo * weight);
 
-        vec3 Li = mx_environment_radiance(N, V, X, safeAlpha, distribution, fd);
+        vec3 Li = mx_environment_radiance(closureData.env, N, V, X, safeAlpha, distribution, fd);
         bsdf.response = Li * comp * weight;
     }
 }

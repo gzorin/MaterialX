@@ -22,7 +22,7 @@ void mx_translucent_bsdf(ClosureData closureData, float weight, vec3 color, vec3
     }
     else if (closureData.closureType == CLOSURE_TYPE_INDIRECT)
     {
-        vec3 Li = mx_environment_irradiance(N);
+        vec3 Li = mx_environment_irradiance(closureData.env, N);
         bsdf.response = Li * color * weight;
     }
 }
