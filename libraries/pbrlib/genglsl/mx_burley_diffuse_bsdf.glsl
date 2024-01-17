@@ -19,7 +19,7 @@ void mx_burley_diffuse_bsdf_reflection(vec3 L, vec3 V, vec3 P, float occlusion, 
     bsdf.response *= mx_burley_diffuse(NdotV, NdotL, LdotH, roughness);
 }
 
-void mx_burley_diffuse_bsdf_indirect(vec3 V, float weight, vec3 color, float roughness, vec3 normal, inout BSDF bsdf)
+void mx_burley_diffuse_bsdf_indirect(vec3 V, environment env, float weight, vec3 color, float roughness, vec3 normal, inout BSDF bsdf)
 {
     bsdf.throughput = vec3(0.0);
 

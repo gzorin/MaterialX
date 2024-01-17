@@ -17,7 +17,7 @@ void mx_subsurface_bsdf_reflection(vec3 L, vec3 V, vec3 P, float occlusion, floa
     bsdf.response = sss * visibleOcclusion * weight;
 }
 
-void mx_subsurface_bsdf_indirect(vec3 V, float weight, vec3 color, vec3 radius, float anisotropy, vec3 normal, inout BSDF bsdf)
+void mx_subsurface_bsdf_indirect(vec3 V, environment env, float weight, vec3 color, vec3 radius, float anisotropy, vec3 normal, inout BSDF bsdf)
 {
     bsdf.throughput = vec3(0.0);
 

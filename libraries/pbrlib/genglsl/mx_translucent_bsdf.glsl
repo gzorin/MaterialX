@@ -14,7 +14,7 @@ void mx_translucent_bsdf_reflection(vec3 L, vec3 V, vec3 P, float occlusion, flo
     bsdf.response = color * weight * NdotL * M_PI_INV;
 }
 
-void mx_translucent_bsdf_indirect(vec3 V, float weight, vec3 color, vec3 normal, inout BSDF bsdf)
+void mx_translucent_bsdf_indirect(vec3 V, environment env, float weight, vec3 color, vec3 normal, inout BSDF bsdf)
 {
     bsdf.throughput = vec3(0.0);
 

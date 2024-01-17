@@ -36,7 +36,7 @@ void mx_sheen_bsdf_reflection(vec3 L, vec3 V, vec3 P, float occlusion, float wei
     }
 }
 
-void mx_sheen_bsdf_indirect(vec3 V, float weight, vec3 color, float roughness, vec3 N, int mode, inout BSDF bsdf)
+void mx_sheen_bsdf_indirect(vec3 V, environment env, float weight, vec3 color, float roughness, vec3 N, int mode, inout BSDF bsdf)
 {
     if (weight < M_FLOAT_EPS)
     {

@@ -212,6 +212,7 @@ extern MX_GENSHADER_API const string DIR_L;
 extern MX_GENSHADER_API const string DIR_V;
 extern MX_GENSHADER_API const string WORLD_POSITION;
 extern MX_GENSHADER_API const string OCCLUSION;
+extern MX_GENSHADER_API const string ENV;
 
 /// Attribute names.
 extern MX_GENSHADER_API const string ATTR_TRANSPARENT;
