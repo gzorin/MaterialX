@@ -27,7 +27,7 @@ void mx_subsurface_bsdf(ClosureData closureData, float weight, vec3 color, vec3 
     else if (closureData.closureType == CLOSURE_TYPE_INDIRECT)
     {
         // For now, we render indirect subsurface as simple indirect diffuse.
-        vec3 Li = mx_environment_irradiance(N);
+        vec3 Li = mx_environment_irradiance(closureData.env, N);
         bsdf.response = Li * color * weight;
     }
 }

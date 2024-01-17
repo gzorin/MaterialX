@@ -6,9 +6,9 @@ vec3 mx_surface_transmission(environment env, vec3 N, vec3 V, vec3 X, vec2 alpha
     // environment map refraction, ignoring any scene geometry that might
     // be visible through the surface.
     fd.refraction = true;
-    if ($refractionTwoSided)
+    if (env.refractionTwoSided)
     {
         tint = mx_square(tint);
     }
-    return mx_environment_radiance(N, V, X, alpha, distribution, fd) * tint;
+    return mx_environment_radiance(env, N, V, X, alpha, distribution, fd) * tint;
 }

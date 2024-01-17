@@ -54,7 +54,7 @@ void mx_sheen_bsdf(ClosureData closureData, float weight, vec3 color, float roug
             dirAlbedo = mx_zeltner_sheen_dir_albedo(NdotV, roughness);
         }
 
-        vec3 Li = mx_environment_irradiance(N);
+        vec3 Li = mx_environment_irradiance(closureData.env, N);
         bsdf.response = Li * color * dirAlbedo * weight;
         bsdf.throughput = vec3(1.0 - dirAlbedo * weight);
     }
