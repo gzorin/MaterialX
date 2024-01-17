@@ -257,6 +257,16 @@ MslSyntax::MslSyntax(TypeSystemPtr typeSystem) : Syntax(typeSystem)
             EMPTY_STRING));
 
     registerTypeSyntax(
+        Type::ENVIRONMENT,
+        std::make_shared<AggregateTypeSyntax>(
+            this,
+            "environment",
+            "environment{}",
+            EMPTY_STRING,
+            EMPTY_STRING,
+            "struct environment { mat4 matrix; sampler2D radiance; int radianceMips; int radianceSamples; sampler2D irradiance; bool refractionTwoSided; float lightIntensity; };"));
+
+    registerTypeSyntax(
         Type::BSDF,
         std::make_shared<AggregateTypeSyntax>(
             this,
