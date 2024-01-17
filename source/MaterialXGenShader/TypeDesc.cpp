@@ -75,6 +75,7 @@ TypeSystem::TypeSystem()
     registerType(Type::DISPLACEMENTSHADER);
     registerType(Type::LIGHTSHADER);
     registerType(Type::MATERIAL);
+    registerType(Type::ENVIRONMENT);
 }
 
 TypeSystemPtr TypeSystem::create()
