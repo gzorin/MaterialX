@@ -1,8 +1,8 @@
 #include "mx_microfacet.glsl"
 
-const int FRESNEL_MODEL_DIELECTRIC = 0;
-const int FRESNEL_MODEL_CONDUCTOR = 1;
-const int FRESNEL_MODEL_SCHLICK = 2;
+constant const int FRESNEL_MODEL_DIELECTRIC = 0;
+constant const int FRESNEL_MODEL_CONDUCTOR = 1;
+constant const int FRESNEL_MODEL_SCHLICK = 2;
 
 // Parameters for Fresnel calculations
 struct FresnelData
@@ -128,7 +128,7 @@ vec3 mx_ggx_dir_albedo_monte_carlo(float NdotV, float alpha, vec3 F0, vec3 F90)
         // Compute the half vector and incoming light direction.
         vec3 H = mx_ggx_importance_sample_VNDF(Xi, V, vec2(alpha));
         vec3 L = -reflect(V, H);
-        
+
         // Compute dot products for this sample.
         float NdotL = clamp(L.z, M_FLOAT_EPS, 1.0);
         float VdotH = clamp(dot(V, H), M_FLOAT_EPS, 1.0);
@@ -139,7 +139,7 @@ vec3 mx_ggx_dir_albedo_monte_carlo(float NdotV, float alpha, vec3 F0, vec3 F90)
         // Compute the per-sample geometric term.
         // https://hal.inria.fr/hal-00996995v2/document, Algorithm 2
         float G2 = mx_ggx_smith_G2(NdotL, NdotV, alpha);
-        
+
         // Add the contribution of this sample.
         AB += vec2(G2 * (1.0 - Fc), G2 * Fc);
     }
