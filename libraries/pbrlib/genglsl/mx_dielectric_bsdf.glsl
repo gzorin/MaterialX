@@ -56,7 +56,7 @@ void mx_dielectric_bsdf(ClosureData closureData, float weight, vec3 tint, float 
 
         if (scatter_mode != 0)
         {
-            bsdf.response = mx_surface_transmission(N, V, X, safeAlpha, distribution, fd, safeTint) * weight;
+            bsdf.response = mx_surface_transmission(closureData.env, N, V, X, safeAlpha, distribution, fd, safeTint) * weight;
         }
     }
     else if (closureData.closureType == CLOSURE_TYPE_INDIRECT)
