@@ -62,7 +62,7 @@ void mx_generalized_schlick_bsdf(ClosureData closureData, float weight, vec3 col
         {
             float avgF0 = dot(safeColor0, vec3(1.0 / 3.0));
             fd.ior = vec3(mx_f0_to_ior(avgF0));
-            bsdf.response = mx_surface_transmission(N, V, X, safeAlpha, distribution, fd, vec3(1.0)) * weight;
+            bsdf.response = mx_surface_transmission(closureData.env, N, V, X, safeAlpha, distribution, fd, vec3(1.0)) * weight;
         }
     }
     else if (closureData.closureType == CLOSURE_TYPE_INDIRECT)
