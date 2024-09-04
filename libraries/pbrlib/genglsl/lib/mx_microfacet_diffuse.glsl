@@ -1,7 +1,7 @@
 #include "mx_microfacet.glsl"
 
-const float FUJII_CONSTANT_1 = 0.5 - 2.0 / (3.0 * M_PI);
-const float FUJII_CONSTANT_2 = 2.0 / 3.0 - 28.0 / (15.0 * M_PI);
+constant const float FUJII_CONSTANT_1 = 0.5 - 2.0 / (3.0 * M_PI);
+constant const float FUJII_CONSTANT_2 = 2.0 / 3.0 - 28.0 / (15.0 * M_PI);
 
 // Qualitative Oren-Nayar diffuse with simplified math:
 // https://www1.cs.columbia.edu/CAVE/publications/pdfs/Oren_SIGGRAPH94.pdf
@@ -51,7 +51,7 @@ float mx_oren_nayar_diffuse_dir_albedo_monte_carlo(float NdotV, float roughness)
 
         // Compute the incoming light direction.
         vec3 L = mx_uniform_sample_hemisphere(Xi);
-        
+
         // Compute dot products for this sample.
         float NdotL = clamp(L.z, M_FLOAT_EPS, 1.0);
         float LdotV = clamp(dot(L, V), M_FLOAT_EPS, 1.0);
@@ -98,7 +98,7 @@ float mx_oren_nayar_fujii_diffuse_avg_albedo(float roughness)
 {
     float A = 1.0 / (1.0 + FUJII_CONSTANT_1 * roughness);
     return A * (1.0 + FUJII_CONSTANT_2 * roughness);
-}   
+}
 
 // Energy-compensated Oren-Nayar diffuse from OpenPBR Surface:
 // https://academysoftwarefoundation.github.io/OpenPBR/
@@ -134,7 +134,7 @@ vec3 mx_oren_nayar_compensated_diffuse_dir_albedo(float cosTheta, float roughnes
                              (vec3(1.0) - color * max(0.0, 1.0 - avgAlbedo));
     return mix(colorMultiScatter, color, dirAlbedo);
 }
-  
+
 // https://media.disneyanimation.com/uploads/production/publication_asset/48/asset/s2012_pbs_disney_brdf_notes_v3.pdf
 // Section 5.3
 float mx_burley_diffuse(float NdotV, float NdotL, float LdotH, float roughness)
