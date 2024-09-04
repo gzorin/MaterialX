@@ -284,7 +284,7 @@ MslSyntax::MslSyntax(TypeSystemPtr typeSystem) : Syntax(typeSystem)
             "EDF(0.0)",
             "EDF(0.0)",
             "float3",
-            "#define EDF float3"));
+            "using EDF = float3;"));
 
     registerTypeSyntax(
         Type::VDF,
@@ -342,7 +342,7 @@ MslSyntax::MslSyntax(TypeSystemPtr typeSystem) : Syntax(typeSystem)
             "material{float3(0.0),float3(0.0)}",
             EMPTY_STRING,
             "surfaceshader",
-            "#define material surfaceshader"));
+            "using material = surfaceshader;"));
 }
 
 string MslSyntax::getOutputTypeName(TypeDesc type) const
